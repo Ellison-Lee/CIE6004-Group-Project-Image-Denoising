@@ -1,0 +1,20 @@
+% Standalone baseline rows. Replace with the joint results table if it already
+% includes the same numbers. Source: data/baseline_summary.csv.
+\begin{table}[tb]
+  \centering
+  \caption{Traditional baselines on BSD68. Each value is the mean over 68
+  images at the indicated noise level. PSNR is in dB; higher is better for
+  both metrics.}
+  \label{tab:task-a-baselines}
+  \begin{tabular}{rcccc}
+    \toprule
+    & \multicolumn{2}{c}{Noisy identity} & \multicolumn{2}{c}{Gaussian filter} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    \(\sigma\) & PSNR & SSIM & PSNR & SSIM \\
+    \midrule
+    15 & 24.795 & 0.5900 & 27.275 & 0.7778 \\
+    25 & 20.478 & 0.4160 & 26.124 & 0.6921 \\
+    50 & 14.915 & 0.2180 & 23.173 & 0.5047 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

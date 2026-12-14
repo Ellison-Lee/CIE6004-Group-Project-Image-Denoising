@@ -1,0 +1,2 @@
+data/*.csv -text whitespace=cr-at-eol
+report/ieeenat_fullname.bst whitespace=-blank-at-eol

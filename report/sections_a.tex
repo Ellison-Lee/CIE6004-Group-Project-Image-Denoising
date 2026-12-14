@@ -1,0 +1,33 @@
+% Insert this file once in the team manuscript. Merge references_a.bib into the
+% team's bibliography and retain only one copy of the baseline table.
+\section{Introduction and Problem Formulation}
+\label{sec:task-a-problem}
+Image denoising aims to suppress noise without removing the edges and textures that make an image useful. Local averaging helps reduce random pixel fluctuations, but it also smooths real intensity transitions. Learned restoration models can use information from a wider image context to estimate which variations belong to the scene. We use the pretrained Restormer model of Zamir et al.~\cite{zamir2022restormer} as a test case for a specific inference decision: does combining predictions from the original and horizontally flipped views give a meaningful quality gain for the extra computation?
+
+Our input is a single noisy grayscale image \(\boldsymbol{y}\) and our output is a restored image \(\hat{\boldsymbol{x}}\) of the same dimensions. The clean image \(\boldsymbol{x}\) is available only as an evaluation reference. Neither the noise map nor its standard deviation is given to the blind Restormer model. We restrict the study to synthetic additive white Gaussian noise and test three known severities; the severity labels are used to group results. The primary comparison is between single-pass and flip-ensemble inference on the same noisy inputs and with the same weights. The identity and Gaussian-filter baselines show how much can be recovered without learned parameters. We evaluate fidelity, structural similarity, and the latency cost of the additional inference pass.
+
+\section{Dataset and Experimental Setup}
+\label{sec:task-a-setup}
+
+\subsection{Test data and noise generation}
+We evaluate all 68 grayscale images in BSD68, a denoising benchmark drawn from Berkeley natural imagery~\cite{martin2001database}. We use the clean PNGs distributed in the DnCNN repository at revision \texttt{e93b278}~\cite{zhang2017beyond,dncnnBSD68data}. The clean images are the pixel-level references; no manual labels are needed. BSD68 is used only for testing: this project does not train or fine-tune a model, and no filter parameter is selected using BSD68 scores.
+
+For each clean image, we convert the 8-bit samples to float32 in \([0,1]\) and generate one noisy input for each \(\sigma\in\{15,25,50\}\):
+\begin{equation}
+  y_{ij}=x_{ij}+\epsilon_{ij}, \qquad
+  \epsilon_{ij}\sim\mathcal{N}\!\left(0,(\sigma/255)^2\right).
+\end{equation}
+Here \(\sigma\) is expressed in 8-bit intensity units. The three levels yield 204 image--noise pairs. We derive a NumPy PCG64 stream from the root seed \(20261215\), the one-based index of the source filename in sorted order, and the noise level. We store the resulting inputs as unquantized, unclipped float32 arrays. A manifest records the image identifiers and hashes, so every method receives the same noisy pixels and every prediction can be matched to its clean reference. This is a controlled project protocol; its scores need not match published scores obtained with different noise realizations or quantized outputs.
+
+\subsection{Comparison methods and controls}
+\textbf{Noisy identity.} The first baseline returns the noisy input unchanged before the common scoring clamp. It measures fidelity before any denoising and provides a reference for the relative severity of the three noise levels.
+
+\textbf{Gaussian filter.} We apply a separable Gaussian blur with a fixed spatial standard deviation of \(1.0\) pixel, a radius of four pixels, and reflective boundary extension. The same kernel is used for all three levels. Its spatial standard deviation controls smoothing and is distinct from the intensity standard deviation of the noise. The fixed setting gives a simple reference that requires neither training nor the true noise severity. It is not intended to represent the best classical denoising performance achievable on BSD68.
+
+\textbf{Learned comparison.} Both Restormer conditions use the same public grayscale blind-denoising checkpoint with frozen parameters~\cite{zamir2022restormer}. The project contribution is the paired comparison of inference with and without a horizontal-flip ensemble under a common input and evaluation protocol. The classical references need no training or checkpoint, so differences against them should not be attributed to the flip operation. Only the comparison of the two Restormer conditions isolates the effect of adding the flipped view.
+
+\subsection{Metrics and aggregation}
+\label{sec:task-a-metrics}
+We clip the output of every method to \([0,1]\) before scoring and compare each float image with its clean reference at the original dimensions, without rounding to 8 bits or discarding borders. PSNR measures pixel fidelity; for unit-range images it is \(10\log_{10}(1/\mathrm{MSE})\), with MSE averaged over the image pixels. Structural similarity (SSIM) compares local luminance, contrast and structure~\cite{wang2004image}; we use the scikit-image implementation with a \(7{\times}7\) uniform window, sample covariance and data range 1. Higher values are better for both. At each severity we compute metrics per image and report the arithmetic mean across all 68 images. The paired ensemble gain is the mean of the per-image differences.
+
+For efficiency comparisons, the team protocol is to use the same Apple M4 Pro system, PyTorch MPS backend, float32 precision and batch size of one for both Restormer conditions. Latency should be measured after warm-up, synchronizing MPS around the measured region. The ensemble latency must include both forward passes and the flip and averaging operations; dataset I/O, model loading and metric computation are outside the inference timer. Lower latency is better.

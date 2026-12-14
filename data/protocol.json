@@ -1,0 +1,29 @@
+{
+  "protocol": "bsd68-a-v1",
+  "source": "https://github.com/cszn/DnCNN/tree/e93b27812d3ff523a3a79d19e5e50d233d7a8d0a/testsets/BSD68",
+  "sigmas_8bit": [
+    15,
+    25,
+    50
+  ],
+  "root_seed": 20261215,
+  "rng": "NumPy PCG64(SeedSequence([root_seed, one_based_sorted_image_index, sigma]))",
+  "input_format": "float32 HxW, clean/255 + Gaussian noise, unclipped",
+  "scoring": "clip predictions to [0,1]; no rounding or border crop; macro-average over images per sigma",
+  "filter": {
+    "spatial_sigma_px": 1.0,
+    "mode": "reflect",
+    "truncate": 4.0
+  },
+  "ssim": {
+    "win_size": 7,
+    "gaussian_weights": false,
+    "use_sample_covariance": true,
+    "data_range": 1.0
+  },
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.15.3",
+    "scikit_image": "0.25.2"
+  }
+}

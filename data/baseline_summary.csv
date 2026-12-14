@@ -1,0 +1,7 @@
+sigma,method,images,mean_psnr_db,mean_ssim
+15,noisy_identity,68,24.795378,0.589975
+15,gaussian_filter,68,27.275035,0.777763
+25,noisy_identity,68,20.478097,0.416006
+25,gaussian_filter,68,26.123546,0.692082
+50,noisy_identity,68,14.915485,0.217995
+50,gaussian_filter,68,23.173224,0.504679
