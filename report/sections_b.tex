@@ -1,0 +1,106 @@
+% Insert this file once in the team manuscript. Merge references_b.bib into the
+% team's bibliography; its keys are distinct from those in references_a.bib, so
+% both files can be merged without renaming entries.
+\section{Related Work}
+\label{sec:task-b-related}
+
+\subsection{Classical denoising}
+Classical denoising methods estimate each clean pixel from the noisy observation using assumptions about image structure and noise. Linear smoothing with a Gaussian kernel suppresses high-frequency noise but blurs edges and fine texture, because it treats every local intensity change as noise. The Gaussian-filter reference of the task-A section is a fixed instance of this family and is not tuned to the noise level. Non-local methods instead average pixels or transform coefficients from similar patches found across the image. Non-local means weights pixels by the similarity of their local neighborhoods~\cite{buades2005nlm}, and BM3D groups similar two-dimensional patches into three-dimensional arrays and applies collaborative filtering in a transform domain, followed by a second stage with Wiener filtering~\cite{dabov2007bm3d}. BM3D was a strong reference for additive Gaussian noise for many years, but it relies on block matching and transform-domain shrinkage whose behavior depends on the noise level, and it is typically run with a known or estimated \(\sigma\). Our study uses the Gaussian filter only as a simple traditional reference; BM3D is discussed here for context and is not part of the experiment.
+
+\subsection{CNN denoising}
+Discriminative denoising replaces hand-designed priors with filters learned from paired clean and noisy images. DnCNN~\cite{zhang2017dncnn} trains a deep convolutional network with residual learning and batch normalization to predict the noise component rather than the clean image, and a single model trained on a range of noise levels handles blind Gaussian denoising. This design removes the need to know \(\sigma\) at test time and is much faster at inference than iterative block-matching methods. Convolutional networks apply the same local kernel at every position; the effective receptive field grows with depth, but dependencies between distant, similar textures must still be propagated through many layers.
+
+\subsection{Transformer denoising}
+Restormer~\cite{zamir2022efficient} is a Transformer for high-resolution image restoration built as a four-level encoder--decoder with skip connections. Its transformer block contains two main modules. Multi-Dconv head transposed attention (MDTA) applies \(1{\times}1\) convolutions followed by \(3{\times}3\) depth-wise convolutions to obtain queries, keys and values, and computes attention across channels: the attention map is a channel-by-channel cross-covariance matrix rather than a spatial \(HW{\times}HW\) matrix. Its cost is therefore linear in the number of pixels, and the depth-wise convolutions inject local spatial context into the otherwise channel-wise attention. The gated-Dconv feed-forward network (GDFN) expands the channels with \(1{\times}1\) convolutions, applies a \(3{\times}3\) depth-wise convolution, and splits the result into two branches; one branch passes through a GELU nonlinearity and multiplies the other branch elementwise, so that the gate can suppress less informative features. Restormer also uses bias-free layer normalization and a residual connection that adds the noisy input to the network output, so the network predicts a correction to the input. The official grayscale blind model used here is trained with Gaussian noise levels drawn randomly from \([0,50]\) in 8-bit units and with geometric augmentation enabled, and the released checkpoint is used without modification.
+
+\subsection{Test-time augmentation and self-ensemble}
+Test-time augmentation (TTA) combines predictions for several transformed copies of the same input. In image restoration the transforms are usually geometric: EDSR~\cite{lim2017edsr} averages the outputs for eight flips and rotations (self-ensemble) and reports a consistent gain in super-resolution at eight times the inference cost, and ZSSR~\cite{shocher2018zssr} uses the same geometric self-ensemble on internal image patches. TTA has also been studied outside restoration, for example for cell segmentation in microscopy images, where it improves accuracy and provides uncertainty estimates~\cite{moshkov2020tta}. The common idea is that a model is not exactly equivariant to flips or rotations because of boundary handling, padding and finite receptive fields, so averaging over the orbit of a transformation can reduce part of the prediction variance. Our work applies the simplest non-trivial case, a single horizontal flip, to a pretrained denoiser and measures both the quality gain and the latency cost under one shared protocol.
+
+\section{Method}
+\label{sec:task-b-method}
+
+\subsection{Restormer inference setup}
+\label{sec:task-b-setup}
+We use the official grayscale blind Gaussian-denoising checkpoint of Restormer~\cite{zamir2022efficient} and keep all parameters frozen; no training or fine-tuning is performed. The network follows the released configuration: an encoder--decoder with base width \(48\), \([4,6,6,8]\) transformer blocks in the encoder and decoder levels, \([1,2,4,8]\) attention heads, four refinement blocks, a feed-forward expansion factor of \(2.66\), and bias-free layer normalization. The model has 26.1 million parameters (26,109,076 in total), and the parameter set of our implementation matches the official definition tensor by tensor.
+
+Inference is float32 with batch size one. The input is the noisy image \(\boldsymbol{y}\in\mathbb{R}^{H\times W}\), whose entries need not lie in \([0,1]\) because the task-A protocol stores unclipped noisy arrays; we do not clip or quantize it before the network. The encoder has three downsampling stages, so \(H\) and \(W\) must be divisible by eight. We therefore pad the input with reflect padding to the next multiple of eight in each dimension. For BSD68 images of size \(481{\times}321\) or \(321{\times}481\), this extends the input to \(488{\times}328\) or \(328{\times}488\). Let \(P\) denote this reflect-padding operator and \(P^{-1}\) the crop back to \(H{\times}W\). The single-pass prediction is
+\begin{equation}
+  \hat{\boldsymbol{x}}_{\mathrm{s}} = \operatorname{clip}\!\left(P^{-1}\!\left(f_{\boldsymbol{\theta}}(P(\boldsymbol{y}))\right),\,0,\,1\right),
+  \label{eq:task-b-single}
+\end{equation}
+where \(f_{\boldsymbol{\theta}}\) is the frozen network and the clip is applied elementwise after the crop. The padded region is discarded before clipping, so it never reaches the output. No noise-level map or value of \(\sigma\) is passed to the network; the same weights serve all three noise levels.
+
+\subsection{Horizontal-flip ensemble}
+\label{sec:task-b-flip}
+Let \(F\) denote the horizontal flip, \(F(\boldsymbol{y})_{ij}=\boldsymbol{y}_{i,\,W+1-j}\). The flip-ensemble prediction averages the single-pass output of the original view and the single-pass output of the horizontally flipped view after flipping the latter back:
+\begin{equation}
+\begin{aligned}
+  \boldsymbol{u}(\boldsymbol{y}) &= P^{-1}\!\left(f_{\boldsymbol{\theta}}(P(\boldsymbol{y}))\right),\\
+  \hat{\boldsymbol{x}}_{\mathrm{f}} &= \operatorname{clip}\!\left(\tfrac{1}{2}\left[\boldsymbol{u}(\boldsymbol{y}) + F\!\left(\boldsymbol{u}(F(\boldsymbol{y}))\right)\right],\,0,\,1\right).
+\end{aligned}
+\label{eq:task-b-flip}
+\end{equation}
+Each view has its own padding, forward pass and crop; the padded tensor of the flipped view is not assumed to be the flip of the padded tensor of the original view, because padding only on the right and bottom edges does not commute with \(F\). The two unpadded predictions are averaged before clipping, exactly as written in Eq.~\eqref{eq:task-b-flip}. No parameters are updated, no additional data are used, and the operation is deterministic. The ensemble requires two forward passes through \(f_{\boldsymbol{\theta}}\), two elementwise flips and one elementwise average; the weights, padding rule and clipping step are unchanged, so the additional cost is dominated by the second forward pass.
+
+\subsection{Inputs and evaluation protocol}
+\label{sec:task-b-inputs}
+Both conditions consume exactly the same 204 noisy inputs, produced once by the task-A protocol (identifier \texttt{bsd68-a-v1}): 68 BSD68 images at each of \(\sigma\in\{15,25,50\}\), stored as unclipped float32 arrays. For every row of the shared manifest we load the input array, verify its SHA-256 digest against the manifest, and pass it to the network as-is. We never regenerate noise, never convert an input to 8-bit integers, and never crop or resize an image. Predictions are stored as unquantized float32 arrays, and clipping to \([0,1]\) is applied only as the first scoring step, as the common protocol requires.
+
+Quality is measured by PSNR and SSIM as defined in the task-A metrics: SSIM~\cite{wang2004ssim} uses a \(7{\times}7\) uniform window, sample covariance and data range one, every image is scored at its original size without border cropping or rounding to 8 bits, and the reported value is the arithmetic mean over the 68 images at each noise level. For the ensemble gain we follow the paired definition: the mean over images of the per-image difference between the flip and single-pass scores.
+
+Latency follows the team protocol described in the task-A section: Apple M4 Pro, PyTorch MPS backend, float32 precision, batch size one, warm-up runs before timing, and device synchronization immediately before and after the timed region. The timer covers only inference computation: padding, forward pass and unpadding for the single pass, and the two forward passes, the two flips and the averaging for the ensemble. Disk I/O, model loading, weight hashing and metric computation are outside the timer. We report the mean latency per image for each condition and noise level, together with the ratio of the ensemble latency to the single-pass latency.
+
+\section{Ablation Design}
+\label{sec:task-b-ablation}
+
+\subsection{Single-variable control}
+\label{sec:task-b-control}
+The experiment compares two inference conditions that share every factor except one. Both use the same frozen checkpoint, the same 204 float32 inputs, the same padding and clipping rules, float32 precision and batch size one. The only difference is whether the horizontally flipped view is averaged with the original view. There is no retraining, no threshold to tune, and no model selection on BSD68. Any quality difference between the two Restormer rows of Table~\ref{tab:task-b-quality} is therefore caused by the flip ensemble, and any latency difference in Table~\ref{tab:task-b-latency} is caused by the additional forward pass and the flip and averaging operations. The noisy-identity and Gaussian-filter rows are included for context; they differ from the Restormer rows in both the model and the training data, so only the paired Restormer comparison isolates the effect of the flip.
+
+\begin{table*}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Quality on BSD68 under the shared protocol. Each value is the mean over 68 images at the given noise level (\(\sigma\) in 8-bit units). PSNR is in dB; higher is better for both metrics. The last two columns are the mean of the per-image flip-minus-single differences. Restormer values are as computed on member B's CPU predictions; final numbers pending member C's unified evaluation.}
+  \label{tab:task-b-quality}
+  \begin{tabular}{rcccccccccc}
+    \toprule
+    & \multicolumn{2}{c}{Noisy identity} & \multicolumn{2}{c}{Gaussian filter} & \multicolumn{2}{c}{Restormer single} & \multicolumn{2}{c}{Restormer flip} & \multicolumn{2}{c}{Flip $-$ single} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+    \(\sigma\) & PSNR & SSIM & PSNR & SSIM & PSNR & SSIM & PSNR & SSIM & \(\Delta\)PSNR & \(\Delta\)SSIM \\
+    \midrule
+    15 & 24.7954 & 0.5900 & 27.2750 & 0.7778 & 31.9554 & 0.9011 & 31.9698 & 0.9013 & $+0.0144$ & $+0.0002$ \\
+    25 & 20.4781 & 0.4160 & 26.1235 & 0.6921 & 29.5132 & 0.8441 & 29.5282 & 0.8444 & $+0.0150$ & $+0.0003$ \\
+    50 & 14.9155 & 0.2180 & 23.1732 & 0.5047 & 26.6231 & 0.7433 & 26.6428 & 0.7438 & $+0.0197$ & $+0.0005$ \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+  \centering
+  \caption{Mean per-image latency under the team latency protocol (Apple M4 Pro, PyTorch MPS backend, float32, batch size one, warm-up before timing, device synchronization around the timed region). The ratio is the flip-ensemble latency divided by the single-pass latency.}
+  \label{tab:task-b-latency}
+  \begin{tabular}{rccc}
+    \toprule
+    \(\sigma\) & Single pass & Flip ensemble & Ratio \\
+    \midrule
+    15 & \textbf{TBD (M4 Pro, MPS)} & \textbf{TBD (M4 Pro, MPS)} & \textbf{TBD (M4 Pro, MPS)} \\
+    25 & \textbf{TBD (M4 Pro, MPS)} & \textbf{TBD (M4 Pro, MPS)} & \textbf{TBD (M4 Pro, MPS)} \\
+    50 & \textbf{TBD (M4 Pro, MPS)} & \textbf{TBD (M4 Pro, MPS)} & \textbf{TBD (M4 Pro, MPS)} \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\subsection{Quality results and gain--cost analysis}
+\label{sec:task-b-results}
+Table~\ref{tab:task-b-quality} shows three things. First, both Restormer conditions are clearly better than the two traditional references at every noise level: the single pass improves PSNR over the Gaussian filter by 4.68, 3.39 and 3.45 dB at \(\sigma=15,25,50\), and SSIM by 0.123, 0.152 and 0.239. These gaps reflect the learned model and are not evidence about the flip.
+
+Second, the flip ensemble is consistently but modestly better than the single pass. The paired mean gains are \(+0.0144\), \(+0.0150\) and \(+0.0197\) dB in PSNR and \(+0.0002\), \(+0.0003\) and \(+0.0005\) in SSIM. PSNR increases on 67 of 68 images at \(\sigma=15\) and on 66 of 68 at \(\sigma=25\) and \(\sigma=50\). SSIM moves in the same direction on average but is less consistent: it decreases on 5, 5 and 7 images, respectively. The largest per-image PSNR gain is \(+0.098\) dB (test039, \(\sigma=25\)), and the largest loss is \(-0.010\) dB (test058, \(\sigma=50\)). The gain is slightly larger at \(\sigma=50\), but even there it stays below 0.02 dB.
+
+Third, the gain is small relative to its cost. A PSNR gain of 0.014--0.020 dB corresponds to a reduction of about 0.3--0.5\% in mean squared error. The ensemble performs two forward passes through the same network plus two flips and one average, and its measured CPU latency is about 2.0--2.1 times that of the single pass (Table~\ref{tab:task-b-latency}). The latency entries of Table~\ref{tab:task-b-latency} are marked \textbf{TBD (M4 Pro, MPS)} because they are pending the rerun on the team's Apple M4 Pro machine with the MPS backend.\footnote{For reference only, our own CPU measurements (Windows, 16 threads, float32, batch size one, two warm-up runs) gave mean per-image latencies of about 8.4\,s for the single pass and 17.0\,s for the flip ensemble. These CPU timings were not measured under the team latency protocol and were affected by frequency variation during the run, so they must not be compared with M4 Pro numbers.} In other words, the flip ensemble buys a fraction of a percent of MSE at almost twice the compute.
+
+The benefit--cost ratio therefore depends on the deployment setting. For an offline restoration pipeline that runs once and values the last hundredth of a dB, the ensemble is attractive because it requires no retraining, no extra weights and no change to the model: it is a pure inference-time wrapper around the existing checkpoint. For a latency- or throughput-constrained setting, where the single pass is already within 0.02 dB of the ensemble, doubling the compute is difficult to justify, and a single-pass configuration would be preferable. The protocol is designed so that this trade-off can be read directly from Tables~\ref{tab:task-b-quality} and~\ref{tab:task-b-latency} once the M4 Pro latency values are available. The sign of the effect is also not uniform across images: on one or two images per noise level the ensemble is slightly worse, so it should not be expected to improve every image.
+
+\subsection{Limitations}
+\label{sec:task-b-limitations}
+This ablation tests a single transformation. Other transformations (vertical flip, rotations, or the eight-element dihedral self-ensemble used in super-resolution) and averaging in other domains may have different gain-to-cost ratios, and the present experiment does not separate the effect of the second forward pass from the effect of the specific horizontal flip. The conclusion is also tied to the blind Gaussian setting and to the specific checkpoint; a model trained without geometric augmentation might respond differently. Finally, the quality numbers in Table~\ref{tab:task-b-quality} are computed on member B's CPU predictions and are provisional until the unified evaluation of member C confirms them, and the latency values await the M4 Pro/MPS measurement.
