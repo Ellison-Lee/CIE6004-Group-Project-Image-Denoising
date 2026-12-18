@@ -1,0 +1,7 @@
+sigma,method,images,total_latency_s,mean_latency_s,total_latency_ms,mean_latency_ms,device,device_name,platform,torch_version,precision,batch_size,warmup_runs,num_threads,weights_sha256
+15,restormer_single,68,32.523759,0.478291,32523.759,478.291,mps,Apple MPS,macOS-27.2.1-arm64-arm-64bit,2.10.0,float32,1,2,10,4d3ab68b4e0e205c37c8cd3d8bb049d951baa6461e3b4dde6bb02b7f1f34deeb
+15,restormer_flip,68,64.640481,0.950595,64640.481,950.595,mps,Apple MPS,macOS-27.2.1-arm64-arm-64bit,2.10.0,float32,1,2,10,4d3ab68b4e0e205c37c8cd3d8bb049d951baa6461e3b4dde6bb02b7f1f34deeb
+25,restormer_single,68,32.422458,0.476801,32422.458,476.801,mps,Apple MPS,macOS-27.2.1-arm64-arm-64bit,2.10.0,float32,1,2,10,4d3ab68b4e0e205c37c8cd3d8bb049d951baa6461e3b4dde6bb02b7f1f34deeb
+25,restormer_flip,68,64.872933,0.954014,64872.933,954.014,mps,Apple MPS,macOS-27.2.1-arm64-arm-64bit,2.10.0,float32,1,2,10,4d3ab68b4e0e205c37c8cd3d8bb049d951baa6461e3b4dde6bb02b7f1f34deeb
+50,restormer_single,68,32.458061,0.477324,32458.061,477.324,mps,Apple MPS,macOS-27.2.1-arm64-arm-64bit,2.10.0,float32,1,2,10,4d3ab68b4e0e205c37c8cd3d8bb049d951baa6461e3b4dde6bb02b7f1f34deeb
+50,restormer_flip,68,64.819962,0.953235,64819.962,953.235,mps,Apple MPS,macOS-27.2.1-arm64-arm-64bit,2.10.0,float32,1,2,10,4d3ab68b4e0e205c37c8cd3d8bb049d951baa6461e3b4dde6bb02b7f1f34deeb

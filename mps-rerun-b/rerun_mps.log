@@ -1,0 +1,213 @@
+manifest : /Users/bytedance/Documents/interest_projects/GZS/图像处理/group project/denoising_A/bsd68-run/manifest.csv (204 rows selected)
+weights  : /Users/bytedance/Documents/interest_projects/GZS/图像处理/group project/denoising_A/pretrained_models/gaussian_gray_denoising_blind.pth (sha256 4d3ab68b4e0e205c...)
+device   : mps (Apple MPS), torch 2.10.0, threads=10
+output   : /Users/bytedance/Documents/interest_projects/GZS/图像处理/group project/denoising_A/bsd68-run
+suffix   : _mps -> prediction dirs restormer_single_mps/, restormer_flip_mps/; CSV names predictions_b_mps.csv, latency_per_image_mps.csv, latency_summary_mps.csv
+[  1/204] test001 sigma=15 single=  470.01 ms  flip=  941.89 ms
+[  2/204] test001 sigma=25 single=  466.07 ms  flip=  941.07 ms
+[  3/204] test001 sigma=50 single=  473.43 ms  flip=  960.06 ms
+[  4/204] test002 sigma=15 single=  476.96 ms  flip=  928.60 ms
+[  5/204] test002 sigma=25 single=  467.44 ms  flip=  932.51 ms
+[  6/204] test002 sigma=50 single=  492.06 ms  flip=  932.42 ms
+[  7/204] test003 sigma=15 single=  481.74 ms  flip=  962.59 ms
+[  8/204] test003 sigma=25 single=  471.40 ms  flip=  969.54 ms
+[  9/204] test003 sigma=50 single=  472.92 ms  flip=  951.89 ms
+[ 10/204] test004 sigma=15 single=  629.75 ms  flip=  966.72 ms
+[ 11/204] test004 sigma=25 single=  472.45 ms  flip=  990.39 ms
+[ 12/204] test004 sigma=50 single=  467.68 ms  flip=  946.14 ms
+[ 13/204] test005 sigma=15 single=  477.18 ms  flip=  943.45 ms
+[ 14/204] test005 sigma=25 single=  472.01 ms  flip=  944.88 ms
+[ 15/204] test005 sigma=50 single=  474.53 ms  flip=  972.96 ms
+[ 16/204] test006 sigma=15 single=  466.76 ms  flip=  948.68 ms
+[ 17/204] test006 sigma=25 single=  469.45 ms  flip=  936.33 ms
+[ 18/204] test006 sigma=50 single=  465.11 ms  flip=  921.12 ms
+[ 19/204] test007 sigma=15 single=  460.74 ms  flip=  919.64 ms
+[ 20/204] test007 sigma=25 single=  456.86 ms  flip=  926.61 ms
+[ 21/204] test007 sigma=50 single=  467.02 ms  flip=  936.80 ms
+[ 22/204] test008 sigma=15 single=  463.31 ms  flip=  927.96 ms
+[ 23/204] test008 sigma=25 single=  463.45 ms  flip=  927.40 ms
+[ 24/204] test008 sigma=50 single=  466.69 ms  flip=  932.97 ms
+[ 25/204] test009 sigma=15 single=  479.17 ms  flip=  927.81 ms
+[ 26/204] test009 sigma=25 single=  462.89 ms  flip=  935.98 ms
+[ 27/204] test009 sigma=50 single=  467.22 ms  flip=  935.83 ms
+[ 28/204] test010 sigma=15 single=  466.46 ms  flip=  926.42 ms
+[ 29/204] test010 sigma=25 single=  468.42 ms  flip=  931.51 ms
+[ 30/204] test010 sigma=50 single=  468.54 ms  flip=  937.07 ms
+[ 31/204] test011 sigma=15 single=  464.34 ms  flip=  939.09 ms
+[ 32/204] test011 sigma=25 single=  489.99 ms  flip=  956.41 ms
+[ 33/204] test011 sigma=50 single=  506.00 ms  flip=  997.23 ms
+[ 34/204] test012 sigma=15 single=  469.53 ms  flip=  948.18 ms
+[ 35/204] test012 sigma=25 single=  495.30 ms  flip=  982.26 ms
+[ 36/204] test012 sigma=50 single=  480.21 ms  flip=  958.16 ms
+[ 37/204] test013 sigma=15 single=  483.25 ms  flip=  950.79 ms
+[ 38/204] test013 sigma=25 single=  471.96 ms  flip=  954.69 ms
+[ 39/204] test013 sigma=50 single=  478.32 ms  flip=  950.14 ms
+[ 40/204] test014 sigma=15 single=  471.20 ms  flip=  941.56 ms
+[ 41/204] test014 sigma=25 single=  486.03 ms  flip=  989.32 ms
+[ 42/204] test014 sigma=50 single=  484.75 ms  flip=  973.34 ms
+[ 43/204] test015 sigma=15 single=  472.15 ms  flip=  957.97 ms
+[ 44/204] test015 sigma=25 single=  481.11 ms  flip=  978.36 ms
+[ 45/204] test015 sigma=50 single=  490.85 ms  flip=  974.04 ms
+[ 46/204] test016 sigma=15 single=  488.60 ms  flip=  983.22 ms
+[ 47/204] test016 sigma=25 single=  494.41 ms  flip=  983.29 ms
+[ 48/204] test016 sigma=50 single=  499.80 ms  flip=  996.09 ms
+[ 49/204] test017 sigma=15 single=  497.75 ms  flip=  975.46 ms
+[ 50/204] test017 sigma=25 single=  469.25 ms  flip=  941.32 ms
+[ 51/204] test017 sigma=50 single=  469.00 ms  flip=  952.44 ms
+[ 52/204] test018 sigma=15 single=  467.15 ms  flip=  935.17 ms
+[ 53/204] test018 sigma=25 single=  479.34 ms  flip=  960.13 ms
+[ 54/204] test018 sigma=50 single=  480.10 ms  flip=  978.66 ms
+[ 55/204] test019 sigma=15 single=  484.38 ms  flip=  951.97 ms
+[ 56/204] test019 sigma=25 single=  484.43 ms  flip=  947.36 ms
+[ 57/204] test019 sigma=50 single=  471.90 ms  flip=  937.86 ms
+[ 58/204] test020 sigma=15 single=  478.74 ms  flip=  940.06 ms
+[ 59/204] test020 sigma=25 single=  467.53 ms  flip=  937.03 ms
+[ 60/204] test020 sigma=50 single=  465.00 ms  flip=  933.86 ms
+[ 61/204] test021 sigma=15 single=  470.23 ms  flip=  943.36 ms
+[ 62/204] test021 sigma=25 single=  470.88 ms  flip=  945.37 ms
+[ 63/204] test021 sigma=50 single=  477.10 ms  flip=  939.00 ms
+[ 64/204] test022 sigma=15 single=  469.01 ms  flip=  933.93 ms
+[ 65/204] test022 sigma=25 single=  471.58 ms  flip=  937.07 ms
+[ 66/204] test022 sigma=50 single=  470.37 ms  flip=  937.78 ms
+[ 67/204] test023 sigma=15 single=  472.50 ms  flip=  936.26 ms
+[ 68/204] test023 sigma=25 single=  476.33 ms  flip=  965.10 ms
+[ 69/204] test023 sigma=50 single=  484.01 ms  flip=  966.86 ms
+[ 70/204] test024 sigma=15 single=  486.19 ms  flip=  951.86 ms
+[ 71/204] test024 sigma=25 single=  473.42 ms  flip=  944.27 ms
+[ 72/204] test024 sigma=50 single=  487.45 ms  flip=  962.32 ms
+[ 73/204] test025 sigma=15 single=  483.49 ms  flip=  962.55 ms
+[ 74/204] test025 sigma=25 single=  493.86 ms  flip=  996.26 ms
+[ 75/204] test025 sigma=50 single=  483.77 ms  flip=  970.40 ms
+[ 76/204] test026 sigma=15 single=  473.06 ms  flip=  943.04 ms
+[ 77/204] test026 sigma=25 single=  471.88 ms  flip=  932.68 ms
+[ 78/204] test026 sigma=50 single=  466.83 ms  flip=  939.31 ms
+[ 79/204] test027 sigma=15 single=  474.81 ms  flip=  941.39 ms
+[ 80/204] test027 sigma=25 single=  474.01 ms  flip=  948.61 ms
+[ 81/204] test027 sigma=50 single=  470.39 ms  flip=  941.59 ms
+[ 82/204] test028 sigma=15 single=  480.86 ms  flip=  954.42 ms
+[ 83/204] test028 sigma=25 single=  476.93 ms  flip=  965.89 ms
+[ 84/204] test028 sigma=50 single=  486.40 ms  flip=  972.48 ms
+[ 85/204] test029 sigma=15 single=  479.76 ms  flip=  974.61 ms
+[ 86/204] test029 sigma=25 single=  470.50 ms  flip=  939.55 ms
+[ 87/204] test029 sigma=50 single=  466.56 ms  flip=  931.57 ms
+[ 88/204] test030 sigma=15 single=  468.91 ms  flip=  944.56 ms
+[ 89/204] test030 sigma=25 single=  480.11 ms  flip=  937.93 ms
+[ 90/204] test030 sigma=50 single=  469.26 ms  flip=  934.66 ms
+[ 91/204] test031 sigma=15 single=  466.86 ms  flip=  933.43 ms
+[ 92/204] test031 sigma=25 single=  467.55 ms  flip=  946.29 ms
+[ 93/204] test031 sigma=50 single=  467.87 ms  flip=  939.19 ms
+[ 94/204] test032 sigma=15 single=  468.25 ms  flip=  932.21 ms
+[ 95/204] test032 sigma=25 single=  471.30 ms  flip=  943.87 ms
+[ 96/204] test032 sigma=50 single=  474.55 ms  flip=  934.72 ms
+[ 97/204] test033 sigma=15 single=  469.54 ms  flip=  932.08 ms
+[ 98/204] test033 sigma=25 single=  466.09 ms  flip=  953.32 ms
+[ 99/204] test033 sigma=50 single=  480.48 ms  flip=  975.18 ms
+[100/204] test034 sigma=15 single=  485.43 ms  flip=  961.87 ms
+[101/204] test034 sigma=25 single=  481.44 ms  flip=  981.59 ms
+[102/204] test034 sigma=50 single=  470.14 ms  flip=  950.65 ms
+[103/204] test035 sigma=15 single=  491.81 ms  flip=  979.28 ms
+[104/204] test035 sigma=25 single=  494.54 ms  flip=  976.03 ms
+[105/204] test035 sigma=50 single=  494.08 ms  flip=  979.52 ms
+[106/204] test036 sigma=15 single=  484.87 ms  flip=  939.85 ms
+[107/204] test036 sigma=25 single=  469.12 ms  flip=  936.37 ms
+[108/204] test036 sigma=50 single=  469.37 ms  flip=  946.53 ms
+[109/204] test037 sigma=15 single=  481.83 ms  flip=  978.21 ms
+[110/204] test037 sigma=25 single=  480.62 ms  flip=  965.53 ms
+[111/204] test037 sigma=50 single=  491.80 ms  flip=  977.18 ms
+[112/204] test038 sigma=15 single=  481.27 ms  flip=  964.75 ms
+[113/204] test038 sigma=25 single=  478.49 ms  flip=  948.51 ms
+[114/204] test038 sigma=50 single=  479.04 ms  flip=  958.81 ms
+[115/204] test039 sigma=15 single=  469.34 ms  flip=  938.84 ms
+[116/204] test039 sigma=25 single=  483.42 ms  flip=  964.90 ms
+[117/204] test039 sigma=50 single=  485.92 ms  flip=  959.70 ms
+[118/204] test040 sigma=15 single=  481.58 ms  flip=  964.15 ms
+[119/204] test040 sigma=25 single=  494.33 ms  flip=  967.77 ms
+[120/204] test040 sigma=50 single=  473.45 ms  flip=  939.31 ms
+[121/204] test041 sigma=15 single=  469.32 ms  flip=  937.69 ms
+[122/204] test041 sigma=25 single=  471.72 ms  flip=  938.24 ms
+[123/204] test041 sigma=50 single=  474.84 ms  flip=  943.36 ms
+[124/204] test042 sigma=15 single=  470.92 ms  flip=  935.94 ms
+[125/204] test042 sigma=25 single=  468.31 ms  flip=  937.17 ms
+[126/204] test042 sigma=50 single=  466.93 ms  flip=  949.95 ms
+[127/204] test043 sigma=15 single=  472.67 ms  flip=  935.61 ms
+[128/204] test043 sigma=25 single=  470.91 ms  flip=  946.83 ms
+[129/204] test043 sigma=50 single=  474.57 ms  flip=  947.12 ms
+[130/204] test044 sigma=15 single=  480.55 ms  flip=  949.52 ms
+[131/204] test044 sigma=25 single=  475.01 ms  flip=  942.77 ms
+[132/204] test044 sigma=50 single=  477.45 ms  flip=  968.46 ms
+[133/204] test045 sigma=15 single=  477.51 ms  flip=  979.22 ms
+[134/204] test045 sigma=25 single=  480.76 ms  flip=  969.03 ms
+[135/204] test045 sigma=50 single=  476.02 ms  flip=  935.44 ms
+[136/204] test046 sigma=15 single=  470.62 ms  flip=  944.28 ms
+[137/204] test046 sigma=25 single=  473.86 ms  flip=  938.58 ms
+[138/204] test046 sigma=50 single=  466.14 ms  flip=  935.16 ms
+[139/204] test047 sigma=15 single=  466.55 ms  flip=  937.63 ms
+[140/204] test047 sigma=25 single=  474.90 ms  flip=  945.52 ms
+[141/204] test047 sigma=50 single=  468.36 ms  flip=  937.23 ms
+[142/204] test048 sigma=15 single=  468.65 ms  flip=  937.93 ms
+[143/204] test048 sigma=25 single=  475.08 ms  flip=  949.07 ms
+[144/204] test048 sigma=50 single=  483.69 ms  flip=  950.14 ms
+[145/204] test049 sigma=15 single=  478.59 ms  flip=  966.97 ms
+[146/204] test049 sigma=25 single=  491.90 ms  flip=  960.57 ms
+[147/204] test049 sigma=50 single=  484.04 ms  flip=  953.27 ms
+[148/204] test050 sigma=15 single=  480.00 ms  flip=  950.83 ms
+[149/204] test050 sigma=25 single=  481.48 ms  flip=  972.50 ms
+[150/204] test050 sigma=50 single=  480.73 ms  flip=  984.75 ms
+[151/204] test051 sigma=15 single=  491.82 ms  flip= 1009.82 ms
+[152/204] test051 sigma=25 single=  498.94 ms  flip=  960.77 ms
+[153/204] test051 sigma=50 single=  479.05 ms  flip=  952.69 ms
+[154/204] test052 sigma=15 single=  478.42 ms  flip=  948.70 ms
+[155/204] test052 sigma=25 single=  480.95 ms  flip=  957.61 ms
+[156/204] test052 sigma=50 single=  481.98 ms  flip=  965.18 ms
+[157/204] test053 sigma=15 single=  476.40 ms  flip=  948.30 ms
+[158/204] test053 sigma=25 single=  473.68 ms  flip=  964.95 ms
+[159/204] test053 sigma=50 single=  477.20 ms  flip=  966.42 ms
+[160/204] test054 sigma=15 single=  472.74 ms  flip=  956.45 ms
+[161/204] test054 sigma=25 single=  476.64 ms  flip=  947.48 ms
+[162/204] test054 sigma=50 single=  474.95 ms  flip=  950.71 ms
+[163/204] test055 sigma=15 single=  475.29 ms  flip=  953.24 ms
+[164/204] test055 sigma=25 single=  478.27 ms  flip=  950.04 ms
+[165/204] test055 sigma=50 single=  483.21 ms  flip=  952.21 ms
+[166/204] test056 sigma=15 single=  476.61 ms  flip=  951.53 ms
+[167/204] test056 sigma=25 single=  476.16 ms  flip=  949.55 ms
+[168/204] test056 sigma=50 single=  474.83 ms  flip=  945.94 ms
+[169/204] test057 sigma=15 single=  473.67 ms  flip=  945.86 ms
+[170/204] test057 sigma=25 single=  474.50 ms  flip=  955.58 ms
+[171/204] test057 sigma=50 single=  477.41 ms  flip=  942.35 ms
+[172/204] test058 sigma=15 single=  475.47 ms  flip=  947.00 ms
+[173/204] test058 sigma=25 single=  474.05 ms  flip=  942.45 ms
+[174/204] test058 sigma=50 single=  471.91 ms  flip=  944.39 ms
+[175/204] test059 sigma=15 single=  473.63 ms  flip=  946.90 ms
+[176/204] test059 sigma=25 single=  471.05 ms  flip=  936.31 ms
+[177/204] test059 sigma=50 single=  483.43 ms  flip=  944.72 ms
+[178/204] test060 sigma=15 single=  470.45 ms  flip=  961.72 ms
+[179/204] test060 sigma=25 single=  478.16 ms  flip=  957.13 ms
+[180/204] test060 sigma=50 single=  471.46 ms  flip=  943.99 ms
+[181/204] test061 sigma=15 single=  472.18 ms  flip=  973.89 ms
+[182/204] test061 sigma=25 single=  482.87 ms  flip=  951.48 ms
+[183/204] test061 sigma=50 single=  472.29 ms  flip=  937.84 ms
+[184/204] test062 sigma=15 single=  480.80 ms  flip=  951.79 ms
+[185/204] test062 sigma=25 single=  478.33 ms  flip=  972.86 ms
+[186/204] test062 sigma=50 single=  483.48 ms  flip=  963.76 ms
+[187/204] test063 sigma=15 single=  475.71 ms  flip=  953.91 ms
+[188/204] test063 sigma=25 single=  487.34 ms  flip=  956.97 ms
+[189/204] test063 sigma=50 single=  480.68 ms  flip=  946.85 ms
+[190/204] test064 sigma=15 single=  489.08 ms  flip=  958.79 ms
+[191/204] test064 sigma=25 single=  480.79 ms  flip=  966.81 ms
+[192/204] test064 sigma=50 single=  481.79 ms  flip=  964.62 ms
+[193/204] test065 sigma=15 single=  474.10 ms  flip=  951.64 ms
+[194/204] test065 sigma=25 single=  472.65 ms  flip=  960.65 ms
+[195/204] test065 sigma=50 single=  480.04 ms  flip=  956.30 ms
+[196/204] test066 sigma=15 single=  469.47 ms  flip=  950.28 ms
+[197/204] test066 sigma=25 single=  470.54 ms  flip=  939.79 ms
+[198/204] test066 sigma=50 single=  472.88 ms  flip=  941.67 ms
+[199/204] test067 sigma=15 single=  477.66 ms  flip=  936.33 ms
+[200/204] test067 sigma=25 single=  473.01 ms  flip=  944.74 ms
+[201/204] test067 sigma=50 single=  470.89 ms  flip=  975.88 ms
+[202/204] test068 sigma=15 single=  496.09 ms  flip=  990.84 ms
+[203/204] test068 sigma=25 single=  494.40 ms  flip=  994.20 ms
+[204/204] test068 sigma=50 single=  497.86 ms  flip=  983.74 ms
+wrote /Users/bytedance/Documents/interest_projects/GZS/图像处理/group project/denoising_A/bsd68-run/predictions_b_mps.csv
+wrote /Users/bytedance/Documents/interest_projects/GZS/图像处理/group project/denoising_A/bsd68-run/latency_per_image_mps.csv
+wrote /Users/bytedance/Documents/interest_projects/GZS/图像处理/group project/denoising_A/bsd68-run/latency_summary_mps.csv
+done: 204 inputs x 2 methods = 408 predictions
